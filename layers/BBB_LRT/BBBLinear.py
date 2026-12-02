@@ -72,8 +72,19 @@ class BBBLinear(ModuleWrapper):
         else:
             return act_mu
 
+    # def kl_loss(self):
+    #     kl = KL_DIV(self.prior_mu, self.prior_sigma, self.W_mu, self.W_sigma)
+    #     if self.use_bias:
+    #         kl += KL_DIV(self.prior_mu, self.prior_sigma, self.bias_mu, self.bias_sigma)
+    #     return kl
     def kl_loss(self):
-        kl = KL_DIV(self.prior_mu, self.prior_sigma, self.W_mu, self.W_sigma)
+        kl = KL_DIV(
+            self.W_mu, self.W_sigma,
+            self.prior_mu, self.prior_sigma,
+        )
         if self.use_bias:
-            kl += KL_DIV(self.prior_mu, self.prior_sigma, self.bias_mu, self.bias_sigma)
+            kl += KL_DIV(
+                self.bias_mu, self.bias_sigma,
+                self.prior_mu, self.prior_sigma,
+            )
         return kl
